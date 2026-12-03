@@ -35,4 +35,7 @@ struct GamepadEventData
     char mNumber;
     /* Value associated with triggered axis/button. */
     short mValue;
+    /* True for the single event sent when the gamepad is lost (mIsAxis, mNumber and mValue are 0).
+     * Listeners that drive something must treat it as "stop". */
+    bool mDisconnected;
 };
