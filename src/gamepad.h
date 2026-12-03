@@ -52,12 +52,19 @@ public:
     bool initialise(const char* device = "/dev/input/js0");
 
     /**
-     * Runs the main gamepad event loop.
+     * Runs the main gamepad event loop. The loop wakes up at least every 100 ms, so stopThread()
+     * returns promptly even when no events arrive. If the gamepad is lost, listeners receive one
+     * event with mDisconnected set, and the device is reopened about once a second.
      *  @return nullptr
      */
     void* threadBody();
 
 private:
-    /** Device ID. */
+    /** Closes the device if open. */
+    void closeDevice();
+
+    /** Device ID, -1 when not open. */
     int mDevice;
+    /** Path to the device, kept to reconnect. */
+    char mDevicePath[128];
 };
